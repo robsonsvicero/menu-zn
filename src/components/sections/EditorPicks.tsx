@@ -1,5 +1,6 @@
 import { Eye, Star } from 'lucide-react'
 import Image from 'next/image'
+import { shouldBypassImageOptimization } from '@/lib/image-optimization'
 import Link from 'next/link'
 import { formatViewCount } from '@/lib/blog-format'
 import { fetchPublishedBlogPosts, type BlogCategoryRelation } from '@/lib/blog-public'
@@ -39,7 +40,7 @@ export default async function EditorPicks() {
             alt={post.title}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            unoptimized
+            unoptimized={shouldBypassImageOptimization(imageSrc)}
             className="object-cover"
           />
           {/* Badge */}

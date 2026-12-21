@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import Image from 'next/image'
+import { shouldBypassImageOptimization } from '@/lib/image-optimization'
 import Link from 'next/link'
 import { Star, X, ShoppingCart, Info, ZoomIn, ZoomOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -62,7 +63,7 @@ export default function ShowcaseCard({ item }: Props) {
             alt={item.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            unoptimized={Boolean(item.image_cover_url)}
+            unoptimized={shouldBypassImageOptimization(item.image_cover_url)}
             className="object-contain p-2 transition-transform duration-300 hover:scale-105"
           />
 
@@ -195,7 +196,8 @@ export default function ShowcaseCard({ item }: Props) {
                 src={imageSrc}
                 alt={item.name}
                 fill
-                unoptimized={Boolean(item.image_cover_url)}
+                sizes="(max-width: 640px) 100vw, 512px"
+                unoptimized={shouldBypassImageOptimization(item.image_cover_url)}
                 className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3.5 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-sm transition group-hover:bg-black group-hover:scale-105">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Star } from "lucide-react";
 import {
@@ -136,7 +137,8 @@ export default async function EstablishmentShowcase({ searchParams }: Establishm
                       src={item.image_cover_url ?? fallbackImage}
                       alt={item.name}
                       fill
-                      unoptimized={Boolean(item.image_cover_url)}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      unoptimized={shouldBypassImageOptimization(item.image_cover_url)}
                       className="object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/45 via-black/0 to-transparent" />

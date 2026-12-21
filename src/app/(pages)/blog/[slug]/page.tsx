@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Eye } from "lucide-react";
@@ -379,7 +380,7 @@ export default async function BlogPostDetail({ params, searchParams }: PageProps
                       alt=""
                       width={28}
                       height={28}
-                      unoptimized
+                      unoptimized={shouldBypassImageOptimization(post.authors.avatar_url)}
                       className="h-7 w-7 rounded-full border border-on-surface/10 object-cover"
                     />
                   ) : (
@@ -425,7 +426,8 @@ export default async function BlogPostDetail({ params, searchParams }: PageProps
             src={post.cover_image_url ?? "/images/hero-blog-destaque.png"}
             alt={post.title}
             fill
-            unoptimized={Boolean(post.cover_image_url)}
+            sizes="(max-width: 1280px) 100vw, 1200px"
+            unoptimized={shouldBypassImageOptimization(post.cover_image_url)}
             className="object-cover object-center md:object-[center_35%]"
             priority
           />
@@ -468,7 +470,7 @@ export default async function BlogPostDetail({ params, searchParams }: PageProps
                     alt={post.authors.name}
                     width={64}
                     height={64}
-                    unoptimized
+                    unoptimized={shouldBypassImageOptimization(post.authors?.avatar_url)}
                     className="h-16 w-16 rounded-full object-cover"
                   />
                 ) : (
@@ -568,7 +570,8 @@ export default async function BlogPostDetail({ params, searchParams }: PageProps
                         src={item.cover_image_url ?? "/images/hero-blog-destaque.png"}
                         alt={item.title}
                         fill
-                        unoptimized={Boolean(item.cover_image_url)}
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        unoptimized={shouldBypassImageOptimization(item.cover_image_url)}
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
                     </div>

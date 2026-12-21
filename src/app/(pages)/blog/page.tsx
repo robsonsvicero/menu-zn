@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Eye, Search } from "lucide-react";
 import type { Metadata } from "next";
@@ -232,7 +233,8 @@ export default async function BlogPage({
                       src={post.cover_image_url ?? fallbackImage}
                       alt={post.title}
                       fill
-                      unoptimized={Boolean(post.cover_image_url)}
+                      sizes={isBig ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+                      unoptimized={shouldBypassImageOptimization(post.cover_image_url)}
                       className="object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/45 via-black/0 to-transparent" />

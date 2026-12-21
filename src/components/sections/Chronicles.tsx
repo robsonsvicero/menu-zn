@@ -1,5 +1,6 @@
 import { ArrowRight, Eye } from 'lucide-react'
 import Image from 'next/image'
+import { shouldBypassImageOptimization } from '@/lib/image-optimization'
 import Link from 'next/link'
 import { formatViewCount } from '@/lib/blog-format'
 import { fetchPublishedBlogPosts, type BlogCategoryRelation } from '@/lib/blog-public'
@@ -52,7 +53,7 @@ export default async function Chronicles() {
                 alt={article.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                unoptimized={Boolean(article.cover_image_url)}
+                unoptimized={shouldBypassImageOptimization(article.cover_image_url)}
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface GalleryProps {
@@ -48,8 +49,9 @@ export function Gallery({ images, establishmentName }: GalleryProps) {
               src={url}
               alt={`Foto ${i + 1} de ${establishmentName}`}
               fill
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition duration-300"
-              unoptimized
+              unoptimized={shouldBypassImageOptimization(url)}
             />
             <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
               <span className="text-white text-xs font-bold bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-sm">
