@@ -1,5 +1,6 @@
 import { Star, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import { shouldBypassImageOptimization } from '@/lib/image-optimization'
 import Link from 'next/link'
 import { fetchPublishedEstablishments } from '@/lib/establishments-public'
 
@@ -56,7 +57,7 @@ export default async function Highlights() {
                 alt={item.name}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                unoptimized={Boolean(item.image_cover_url)}
+                unoptimized={shouldBypassImageOptimization(item.image_cover_url)}
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import { Eye, ShoppingBasket, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { money } from '@/lib/format';
 import { useBasket } from './BasketProvider';
@@ -73,7 +74,7 @@ export default function ProductCard({ product }: Props) {
             src={product.image_url}
             alt={product.name}
             fill
-            unoptimized
+            unoptimized={shouldBypassImageOptimization(product.image_url)}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-contain p-2 transition-transform duration-300 hover:scale-105"
           />
@@ -170,7 +171,8 @@ export default function ProductCard({ product }: Props) {
                 src={modalImageSrc}
                 alt={product.name}
                 fill
-                unoptimized
+                sizes="(max-width: 640px) 100vw, 512px"
+                unoptimized={shouldBypassImageOptimization(modalImageSrc)}
                 className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3.5 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-sm transition group-hover:bg-black group-hover:scale-105">

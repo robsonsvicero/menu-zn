@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import BasketProvider from "@/components/vitrine/BasketProvider";
@@ -82,7 +83,7 @@ export default async function StorefrontPage({
             alt=""
             fill
             priority
-            unoptimized
+            unoptimized={shouldBypassImageOptimization(storefront.banner_image_url)}
             sizes="100vw"
             className="-z-20 object-cover"
           />

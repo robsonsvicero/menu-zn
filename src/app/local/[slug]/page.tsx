@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import Image from "next/image";
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -195,7 +196,8 @@ export default async function LocalDetailPage({ params }: PageProps) {
               src={imageSrc}
               alt={establishment.name}
               fill
-              unoptimized={Boolean(establishment.image_cover_url)}
+              sizes="100vw"
+              unoptimized={shouldBypassImageOptimization(establishment.image_cover_url)}
               className="object-cover object-center"
               priority
             />
@@ -358,7 +360,8 @@ export default async function LocalDetailPage({ params }: PageProps) {
                         src={item.image_cover_url ?? "/images/hero-restaurantes.png"}
                         alt={item.name}
                         fill
-                        unoptimized={Boolean(item.image_cover_url)}
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        unoptimized={shouldBypassImageOptimization(item.image_cover_url)}
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
                     </div>

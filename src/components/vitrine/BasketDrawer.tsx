@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Image from 'next/image';
+import { shouldBypassImageOptimization } from "@/lib/image-optimization";
 import { MessageCircle, Minus, Plus, ShoppingBasket, X } from 'lucide-react';
 import { buildWhatsAppOrderUrl, money } from '@/lib/format';
 import { useBasket } from './BasketProvider';
@@ -127,7 +128,7 @@ export default function BasketDrawer({
                       src={item.image_url}
                       alt={item.name}
                       fill
-                      unoptimized
+                      unoptimized={shouldBypassImageOptimization(item.image_url)}
                       sizes="64px"
                       className="object-cover"
                     />
